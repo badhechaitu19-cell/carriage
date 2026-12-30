@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-build="__BUILD__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Carriage Public Alpha 0.2.0 • Share files and text</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icon.svg" width="40" height="40" alt="" />Carriage
+        <small>Public Alpha 0.2.0</small>
+      </div>
+      <div class="row utilities">
+        <button id="activity">Transfers</button><button id="settingsBtn">Settings</button
+        ><button id="historyBtn">History</button><button id="help">Help</button
+        ><button id="controlsHelp">Controls</button><button id="about">About &amp; Legal</button>
+      </div>
+    </header>
+    <div class="connectionBar">
+      <div id="status" role="status">Starting Carriage…</div>
+      <button id="library">Saved files</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <p id="tvHint" hidden>
+      TV preview · Choose Keep in browser to reopen a file later on this site. Use Settings →
+      Downloads for automatic saving.
+    </p>
+    <div id="offers" aria-live="polite"></div>
+    <div id="inbox"></div>
+    <div id="pairNav" hidden>
+      <button class="primary" id="returnBoard">Next · Devices →</button>
+    </div>
+    <main id="main" tabindex="-1">
+      <section id="receive">
+        <div id="pairLeft">
+          <small>STEP 1 OF 4</small>
+          <h1><span class="accent">↓</span> Receive</h1>
+          <p>Scan this QR on the other device or enter the code there.</p>
+          <div class="hero">
+            <div id="qr"></div>
+            <strong id="code">••••</strong><small>YOUR PAIRING CODE</small>
+          </div>
+          <div class="row codeActions">
+            <button id="copyCode">Copy code</button><button id="share">Copy link</button
+            ><button id="rotate">New code</button><button id="zoom">Enlarge QR</button>
+          </div>
+          <div class="row nameRow">
+            <label for="nickname">Device name</label
+            ><input id="nickname" aria-label="Device name" maxlength="50" />
+          </div>
+        </div>
+      </section>
+      <section id="send">
+        <div id="pairRight">
+          <small>STEP 1 OF 4</small>
+          <h1><span class="accent">↑</span> Send</h1>
+          <p id="pairHelp">Enter the other device’s four-digit code.</p>
+          <div class="row entryRow">
+            <input
+              id="digits"
+              type="text"
+              autocomplete="off"
+              inputmode="numeric"
+              maxlength="4"
+              enterkeyhint="go"
+              aria-label="Pairing code"
+              aria-describedby="pairHelp"
+              placeholder="0000"
+            /><button id="scan">Scan QR</button
+            ><button id="connect" class="primary">Connect</button>
+          </div>
+          <div id="pad"></div>
+          <div id="nearStart">
+            <div id="nearPanel" hidden>
+              <div class="spread">
+                <h3>Nearby</h3>
+              </div>
+              <div class="row" id="near"></div>
+              <label id="similarRow" hidden
+                ><input id="similar" type="checkbox" /> Show similar devices</label
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="board" hidden>
+        <div class="spread">
+          <small>STEP 2 OF 4</small><small id="myIdentity"></small
+          ><button class="quiet" id="editName">Edit name</button>
+        </div>
+        <div class="spread">
+          <h1 id="boardTitle" tabindex="-1">Connected targets</h1>
+          <button id="more">+ Add device</button>
+        </div>
+        <p>Choose who receives your files and messages.</p>
+        <div role="group" aria-label="Recipients" id="targets"></div>
+        <div id="nearHome"></div>
+        <div class="spread stepButtons">
+          <button id="backPair">← Back</button
+          ><button id="nextShare" class="primary">Next · Share →</button>
+        </div>
+      </section>
+      <section id="compose" hidden>
+        <div class="spread"><button id="backDevices">← Back</button><small>STEP 3 OF 4</small></div>
+        <h1>Share</h1>
+        <p id="recap"></p>
+        <div class="switch" role="group" aria-label="What to share">
+          <button class="files" id="filesTab">Files</button
+          ><button id="textTab">Text or link</button>
+        </div>
+        <div id="filesPane" class="files">
+          <input type="file" multiple id="fileInput" /><input
+            type="file"
+            webkitdirectory
+            directory
+            multiple
+            id="folderInput"
+          />
+          <div id="drop">
+            <div class="picks">
+              <button id="pick">Select Files</button><button id="folder">Select Folder</button>
+            </div>
+            <p id="pickerHelp" hidden></p>
+            <p>Or drop files and folders here, or paste a screenshot.</p>
+          </div>
+          <label id="looseLabel"
+            ><input type="checkbox" id="loose" /> Add folders as individual files</label
+          >
+          <div id="queue"></div>
+          <div class="spread">
+            <small id="total"></small><button id="clear" class="quiet">Clear Queue</button>
+            <button hidden id="undo">Undo remove</button>
+          </div>
+          <label><input id="packAll" type="checkbox" /> Send as one ZIP</label
+          ><label id="archiveField" hidden
+            >Archive name<input id="archive" maxlength="100" placeholder="Carriage_Batch.zip"
+          /></label>
+          <button class="primary full" id="sendAll">Send All</button>
+        </div>
+        <div id="textPane" hidden>
+          <textarea
+            id="note"
+            rows="3"
+            maxlength="3000"
+            aria-label="Text or link"
+            placeholder="Paste a URL or write a note"
+          ></textarea>
+          <div class="row editTools">
+            <button id="selectNote">Select all</button><button id="copyNote">Copy</button
+            ><button id="pasteNote">Paste</button>
+          </div>
+          <small id="textHelp"
+            >Type here or use your phone’s remote keyboard. Ctrl / ⌘ + Enter sends.</small
+          >
+          <button id="beam" class="primary full">Send Text / Link</button>
+          <button class="full" id="sendDownload">Send download link</button>
+          <p>Paste a direct file URL. The receiver can download it without saving a copy here.</p>
+        </div>
+      </section>
+
+      <section id="transfers" hidden>
+        <div class="spread"><button id="backFlow">← Back</button><small>STEP 4 OF 4</small></div>
+        <h1>Transfers</h1>
+        <progress hidden id="overall" max="1" value="0"></progress>
+        <div id="flows"></div>
+        <div id="results" aria-live="polite"></div>
+        <button id="another">Share more</button>
+      </section>
+      <section id="settings" hidden>
+        <button id="backSettings">← Back</button>
+        <h1>Settings</h1>
+        <details open>
+          <summary>Device</summary>
+          <button id="renameSelf">Edit device name</button>
+        </details>
+        <details open>
+          <summary>Privacy</summary>
+          <label><input type="checkbox" id="private" /> Hide me from Nearby</label>
+          <label
+            ><input type="checkbox" id="trust" /> Auto-accept ordinary files from all paired
+            devices</label
+          >
+        </details>
+        <details open>
+          <summary>Downloads</summary>
+          <label
+            ><input type="checkbox" id="tvPreview" /> Preview files here instead of
+            downloading</label
+          >
+          <p id="tvSettings">
+            Preview files without a download manager. Unsaved previews disappear when you close this
+            tab.
+          </p>
+          <div id="keepOptions" hidden>
+            <label
+              ><input id="keepLocal" type="checkbox" /> Automatically keep accepted previews in
+              Saved files</label
+            >
+            <p>
+              Anyone using this browser profile can open them. Clearing site data, private browsing
+              or low storage can erase copies. Keep the originals.
+            </p>
+          </div>
+          <p id="storageInfo"></p>
+          <div id="saveOptions">
+            <button id="choose" hidden>Choose Save Folder</button>
+            <button id="reconnect" hidden>Reconnect Saved Folder</button
+            ><button id="useDownloads" hidden>Use browser downloads</button>
+            <p id="destination">
+              Downloads use category prefixes unless the sender chooses a custom name.
+            </p>
+            <label id="bundleLabel"
+              ><input type="checkbox" id="bundle" /> Bundle received files into a ZIP</label
+            >
+            <label id="zipField" hidden
+              >Save ZIP as<input id="zipName" maxlength="100" placeholder="Carriage_Batch.zip"
+            /></label>
+          </div>
+        </details>
+        <details>
+          <summary>Performance</summary>
+          <label
+            >New connections
+            <select id="speed">
+              <option value="auto">Automatic</option>
+              <option value="max">Maximum</option>
+              <option value="low">Low resource</option>
+            </select></label
+          ><label
+            ><input id="relayOnly" type="checkbox" /> Use relay only for new connections</label
+          >
+          <p>Relay content is readable by the service.</p>
+        </details>
+        <details>
+          <summary>Accessibility</summary>
+          <label><input type="checkbox" id="reduce" /> Reduce motion</label>
+        </details>
+        <details>
+          <summary>Diagnostics &amp; feedback</summary>
+          <p id="diag"></p>
+          <button id="report">Copy issue report</button>
+          <p>
+            Build __BUILD__ · Include both device models, OS and browser versions, steps and a
+            screenshot if possible. Hide codes, QR images and personal details before posting.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Carriage Public Alpha 0.2.0 · Created by Chaitanya · MIT License</span
+      ><span id="mode"></span>
+    </footer>
+    <div id="hint"></div>
+    <div id="overlay" hidden>
+      <article role="dialog" aria-modal="true" aria-labelledby="title">
+        <div class="spread">
+          <h2 id="title"></h2>
+          <button id="close">Close ×</button>
+        </div>
+        <div id="content"></div>
+      </article>
+    </div>
+    <div hidden role="tooltip" id="tip"></div>
+    <button hidden id="update">Update available · Reload</button>
+    <!-- scripts -->
+  </body>
+</html>

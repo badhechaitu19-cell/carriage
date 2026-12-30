@@ -1,0 +1,19 @@
+{
+  "name": "Carriage",
+  "short_name": "Carriage",
+  "description": "Share files and text across screens. Created by Chaitanya.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Help test Carriage
+
+Start with [the public alpha](https://www.carriageshare.pages.dev/) and two browsers. Use disposable test data. Try the same Wi-Fi, then Wi-Fi and mobile data. Pair by QR and code. Check repeat visits, name changes, hiding Nearby, accepting only some files, sending both ways, pausing and reconnecting. Compare the source and saved file. Report which path the device card showed.
+
+Use the [device test form](https://github.com/badhechaitu19-cell/carriage/issues/new?template=device-test.md) for successes and partial results or the [bug form](https://github.com/badhechaitu19-cell/carriage/issues/new?template=bug.md) for failures. Include both device models, OS or firmware versions, full browser versions, Carriage builds, file type and approximate size, network, input method, steps, frequency, expected result and actual result. Attach a cropped and redacted screenshot if possible. If the page never opens, share the browser error. Settings → Diagnostics & feedback can copy a short report. Omit codes, QR links, names, addresses, credentials and personal files. See [security reporting](SECURITY.md) for sensitive problems.
+
+Fork, create a branch, edit src or relay, run the build and tests described in README, then open a pull request. Explain the change, tests and limits. Include before and after screenshots for visual changes. Preserve keyboard, touch and TV controls, check narrow screens and use reduced motion. Keep vendor notices. Never deploy a contribution against the maintainer's project.
